@@ -1,0 +1,79 @@
+{
+  "name": "ez-freelance",
+  "productName": "EZ FreeLance",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plan freelance projects and price them across four agile phases.",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "author": "Jimmy",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
+    "app": "concurrently -k -n web,desktop \"vite --host 127.0.0.1 --port 5173 --strictPort\" \"wait-on http://127.0.0.1:5173 && electron .\"",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "dist:mac": "npm run build && electron-builder --mac dmg --x64 --arm64",
+    "dist:win": "npm run build && electron-builder --win nsis --x64"
+  },
+  "build": {
+    "appId": "com.ezfreelance.app",
+    "productName": "EZ FreeLance",
+    "copyright": "100% Vibe coded by Jimmy & Cursor AI",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "build/icon.png",
+        "to": "icon.png"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.business",
+      "target": [
+        "dmg"
+      ],
+      "identity": null,
+      "gatekeeperAssess": false
+    },
+    "dmg": {
+      "title": "EZ FreeLance ${version}"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "EZ FreeLance Setup ${version}.${ext}"
+    },
+    "artifactName": "EZ FreeLance-${version}-${arch}.${ext}"
+  },
+  "dependencies": {
+    "@fontsource/instrument-sans": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "jspdf": "^4.2.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sql.js": "^1.17.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3",
+    "wait-on": "^9.5.1"
+  }
+}
